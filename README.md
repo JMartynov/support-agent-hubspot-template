@@ -49,7 +49,8 @@ This part was **not tried with this template**. The connector itself was tested 
 2. Copy `config/test_account.yaml.example` to `config/test_account.yaml` and fill it in. Name your real account under
    `forbidden_prod_portal_ids`: the connector writes only if both lists are filled in.
 3. Copy `config/live.saf.yaml.example` to `config/live.saf.yaml` and change the marked lines. Enter the ids of your test
-   tickets under `test_ticket_allowlist`. The empty list refuses every ticket.
+   tickets under `test_ticket_allowlist`. The empty list refuses every ticket. The list limits which tickets can be opened and written to. An allowed
+   ticket can still show Claude texts of other tickets of the same customer.
 4. In `config/policy.yaml`, replace the status ids by those of your pipeline.
 5. Put the key into the variable `HUBSPOT_TEST_TOKEN` of the terminal, without writing it into a command. In Windows PowerShell:
 
@@ -74,8 +75,15 @@ real ticket is involved.
 
 ## What git ignores
 
-`config/live.saf.yaml`, `config/test_account.yaml` and `.env` are ignored, and so are the folders `projects/` and `.state/`. Keep a copy of this
-template with your own values in a private repository. Never commit a key.
+`config/live.saf.yaml`, `config/test_account.yaml` and `.env` are ignored, and so are the folders `projects/` and `.state/`. Never commit a key.
+
+Your clone still points to this public template. Make an empty **private** repository, then keep the template under another name:
+
+```bash
+git remote rename origin template
+git remote add origin <address of your private repository>
+git push -u origin main
+```
 
 ## Tests
 
@@ -83,7 +91,7 @@ template with your own values in a private repository. Never commit a key.
 uv run pytest
 ```
 
-They need `uv run kit.py install`. Two of them break a rule on purpose and expect `kit.py check` to notice.
+They need `uv run kit.py install`. Three of them break a rule on purpose and expect `kit.py check` to notice.
 
 ## Licence and names
 
