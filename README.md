@@ -50,8 +50,8 @@ This part was **not tried with this template**. The connector itself was tested 
 2. Copy `config/test_account.yaml.example` to `config/test_account.yaml` and fill it in. Name your real account under
    `forbidden_prod_portal_ids`: the connector writes only if both lists are filled in.
 3. Copy `config/live.saf.yaml.example` to `config/live.saf.yaml` and change the marked lines. Enter the ids of your test
-   tickets under `test_ticket_allowlist`. The empty list refuses every ticket. The list limits which tickets can be opened and written to. An allowed
-   ticket can still show Claude texts of other tickets of the same customer.
+   tickets under `test_ticket_allowlist`. The empty list refuses every ticket. The list limits which tickets Claude can open, find
+   and write to. It does not limit help articles.
 4. In `config/policy.yaml`, replace the status ids by those of your pipeline.
 5. Put the key into the variable `HUBSPOT_TEST_TOKEN` of the terminal, without writing it into a command. In Windows PowerShell:
 
