@@ -1,0 +1,25 @@
+# Your HubSpot test account. Copy to config/live.saf.yaml (git ignores it) and change the marked lines.
+# No key in this file, only the name of the variable that holds it.
+adapter:
+  plugin: hubspot
+  settings:
+    mode: live
+    token_env: HUBSPOT_TEST_TOKEN
+    conversations_enabled: true       # else a ticket from a chat, a form or a shared inbox goes to a person
+    sandbox_config: "{home}/config/test_account.yaml"
+    knowledge_file: "{home}/company/articles.jsonl"
+core:
+  knowledge_visibility: internal
+  policy_files: ["{home}/config/policy.yaml"]
+  kill_switch_file: "{home}/config/kill_switch.yaml"
+mcp:
+  tenant_id: my_test_account          # change: a short name for this helpdesk
+  acl_scopes: [support, all]
+  staff_ref: engineer_1               # change: your own id, never a name or an e-mail address
+  database: "{state}/saf_mcp.sqlite"
+  test_ticket_allowlist: []           # change: the ids of your test tickets, in quotes. [] refuses every ticket
+  company_rules:
+    - id: one-question
+      text: If a ticket does not say what happens, ask the customer one open question and nothing else.
+    - id: no-date
+      text: Never name a date for a repair. Say that a colleague will write.

@@ -1,0 +1,11 @@
+# What kit.py needs to know about this helpdesk.
+adapter = "saf-adapter-hs"
+server_name = "support-agent-hubspot"
+seed = ["saf-hubspot-emulator", "seed"]
+own_files = ["test_account.yaml"]
+key_variable = "HUBSPOT_TEST_TOKEN"
+
+# The versions that this template was tested with. Change them on purpose, then run "check" again.
+[projects]
+support-agent-core = "6f24b8380d50a6319f475ec8248c64a78832f2e5"
+saf-adapter-hs = "5d4514fba4a35da5649175f22b08083cf282d7b2"

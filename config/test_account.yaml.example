@@ -1,0 +1,12 @@
+# Which HubSpot accounts may be used. Copy to config/test_account.yaml (git ignores it) and fill it in.
+portal_guard:
+  allowed_sandbox_portal_ids: ["<ID_OF_YOUR_TEST_ACCOUNT>"]
+  forbidden_prod_portal_ids: ["<ID_OF_YOUR_REAL_ACCOUNT>"]
+pipeline_mapping:
+  association_type_ids:
+    note_to_ticket: "228"             # HubSpot's own number for "this note belongs to this ticket"
+rate_limit:
+  requests_per_window: 50
+  window_sec: 10
+  max_concurrent_requests: 5
+bot_actor_ref: "<OWNER_ID_FOR_THE_NOTES_OF_THE_AGENT>"
