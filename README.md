@@ -37,6 +37,7 @@ agent tools, look for an article, and save an internal note with a draft of the 
 | `config/demo.saf.yaml` | Working rules for Claude under `company_rules`. Copy them to `config/live.saf.yaml` later |
 
 Change one file, run `uv run kit.py demo --reset` and `uv run kit.py check`, and commit. Close Claude first: it holds the files of the demo.
+After a change of `demo.saf.yaml`, also run `uv run kit.py connect demo` again.
 
 ## Connect a HubSpot test account
 
@@ -64,8 +65,8 @@ This part was **not tried with this template**. The connector itself was tested 
    environment of this terminal, and a model that can run commands could read it and call the helpdesk past all rules.
    `--restricted` takes these tools away.
 
-After each change of a file in `config/`, run `uv run kit.py connect live` again and start Claude again. The server reads a copy with the
-paths of your computer. Only `policy.yaml`, `kill_switch.yaml` and `test_account.yaml` are read directly.
+After a change of `live.saf.yaml`, run `uv run kit.py connect live` again and start Claude again: the server reads a copy with the paths
+of your computer. `policy.yaml` and `test_account.yaml` need only a new start of Claude, and `kill_switch.yaml` works at once.
 
 If you make a new test account, delete the folder `.state/live`. The server remembers there which notes it has written, and the ids of
 the new tickets can be the same as the old ones.
@@ -91,7 +92,7 @@ git push -u origin main
 uv run pytest
 ```
 
-They need `uv run kit.py install`. Three of them break a rule on purpose and expect `kit.py check` to notice.
+They need `uv run kit.py install`. Four of them break something on purpose and expect `kit.py check` to notice.
 
 ## Licence and names
 
