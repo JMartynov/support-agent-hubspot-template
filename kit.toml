@@ -7,5 +7,5 @@ key_variable = "HUBSPOT_TEST_TOKEN"
 
 # The versions that this template was tested with. Change them on purpose, then run "check" again.
 [projects]
-support-agent-core = "dae2e65e35f6980f72cc66eeac946f16f9c9d085"
-saf-adapter-hs = "5d4514fba4a35da5649175f22b08083cf282d7b2"
+support-agent-core = "19a4f72c88bc715b23c61b14f782dae33c726dbc"
+saf-adapter-hs = "5498f5dfe4253d67f9b1e28ecc564d4e7597be92"
